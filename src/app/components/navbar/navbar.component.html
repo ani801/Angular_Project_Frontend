@@ -1,0 +1,29 @@
+<nav class="navbar">
+  <div class="nav-brand">
+    <a routerLink="/">Inventory Marketplace</a>
+  </div>
+
+  <div class="nav-links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+    <a routerLink="/products" routerLinkActive="active">Products</a>
+
+    <ng-container *ngIf="buyerAuth.isLoggedIn()">
+      <a routerLink="/buyer/cart" routerLinkActive="active">Cart</a>
+      <a routerLink="/buyer/orders" routerLinkActive="active">Orders</a>
+      <button (click)="logoutBuyer()">Logout</button>
+    </ng-container>
+
+    <ng-container *ngIf="sellerAuth.isLoggedIn()">
+      <a routerLink="/seller/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/seller/products" routerLinkActive="active">My Products</a>
+      <a routerLink="/seller/categories" routerLinkActive="active">Categories</a>
+      <button (click)="logoutSeller()">Logout</button>
+    </ng-container>
+
+    <ng-container *ngIf="!buyerAuth.isLoggedIn() && !sellerAuth.isLoggedIn()">
+      <a routerLink="/buyer/login" routerLinkActive="active">Buyer Login</a>
+      <a routerLink="/buyer/register" routerLinkActive="active">Register</a>
+      <a routerLink="/seller/login" routerLinkActive="active">Seller Login</a>
+    </ng-container>
+  </div>
+</nav>

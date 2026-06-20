@@ -1,0 +1,22 @@
+<form [formGroup]="filterForm" class="product-filters">
+  <select formControlName="category_id">
+    <option value="">All Categories</option>
+    <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
+  </select>
+
+  <input type="number" formControlName="min_price" placeholder="Min price" min="0" />
+  <input type="number" formControlName="max_price" placeholder="Max price" min="0" />
+
+  <label class="checkbox-label">
+    <input type="checkbox" formControlName="in_stock" />
+    In stock only
+  </label>
+
+  <select formControlName="sort">
+    <option value="">Newest</option>
+    <option value="price_asc">Price: Low to High</option>
+    <option value="price_desc">Price: High to Low</option>
+    <option value="name_asc">Name: A-Z</option>
+    <option value="name_desc">Name: Z-A</option>
+  </select>
+</form>
